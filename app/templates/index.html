@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find the first slip in your handwritten algebra and work through it step by step.">
+  <title>Stepwise · Maths tutor</title>
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/" aria-label="Stepwise home"><span class="brand-mark" aria-hidden="true">≋</span> Stepwise<span class="brand-period">.</span></a>
+      <span class="subject">Class 10 <span aria-hidden="true">/</span> Linear equations</span>
+    </div>
+  </header>
+  <main class="shell">
+    <ol class="progress" aria-label="Session progress">
+      <li data-phase="start" aria-current="step"><span>1</span> Upload</li>
+      <li data-phase="review"><span>2</span> Review work</li>
+      <li data-phase="coach"><span>3</span> Work it out</li>
+    </ol>
+
+    <section id="start-screen" class="screen">
+      <div class="hero">
+        <div class="hero-work">
+          <div class="eyebrow">YOUR MATHS TUTOR</div>
+          <h1>Find the step<br>that <em>tripped you up.</em></h1>
+          <p class="intro">Upload your question and handwritten working. We’ll help you find the first slip and work through it one step at a time.</p>
+          <div id="drop-zone" class="drop-zone">
+            <span class="upload-mark" aria-hidden="true">↥</span>
+            <div class="upload-copy"><strong>Drop a notebook photo</strong><small>JPG, PNG or WebP · up to 6 MB</small></div>
+            <button id="choose-photo" type="button" class="button primary">Choose photo</button>
+            <input id="photo-input" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+          </div>
+          <button id="manual-entry" class="text-button" type="button">Type my working instead</button>
+          <p id="upload-status" class="notice" role="status" hidden></p>
+        </div>
+        <aside class="preview-panel" aria-label="An example of how Stepwise highlights a line">
+          <div class="preview-caption"><span class="preview-dot" aria-hidden="true"></span> INSIDE A TUTOR SESSION</div>
+          <div class="preview-sheet">
+            <img src="/static/balance.jpg" alt="Sample notebook showing 3x + 5 = 20 and an incorrect next line of 3x = 25">
+          </div>
+          <div class="preview-note"><span aria-hidden="true">✳</span><div><strong>Let’s look at this line.</strong><small>What operation would undo the +5?</small></div></div>
+        </aside>
+      </div>
+      <div class="samples">
+        <div class="samples-heading"><h2>Try a sample</h2><p>Explore either path without uploading a photo.</p></div>
+        <div class="sample-grid">
+          <button class="sample-card" type="button" data-sample="balance">
+            <span class="sample-icon" aria-hidden="true">=</span>
+            <span><strong>Keeping both sides balanced</strong><small>A quick correction</small></span>
+            <span class="sample-open" aria-hidden="true">›</span>
+          </button>
+          <button class="sample-card" type="button" data-sample="signs">
+            <span class="sample-icon signs-icon" aria-hidden="true">±</span>
+            <span><strong>Multiplying negative numbers</strong><small>A student who needs another hint</small></span>
+            <span class="sample-open" aria-hidden="true">›</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="session-screen" class="screen" hidden>
+      <div class="session-header">
+        <div><h1 id="session-title" tabindex="-1"></h1><p id="session-intro" class="intro"></p></div>
+        <button id="reset" class="button secondary" type="button">New problem</button>
+      </div>
+      <div class="session-grid">
+        <aside id="notebook" class="card notebook" hidden>
+          <div class="card-heading"><h2>Your notebook</h2><span id="notebook-source"></span></div>
+          <img id="notebook-photo" alt="Notebook question and attempted working">
+        </aside>
+        <div class="work-column">
+          <form id="review-form" class="card work-card" hidden>
+            <h2>Check the transcription</h2>
+            <p id="review-note" class="notice" role="status" hidden></p>
+            <label for="question">Original equation</label>
+            <input id="question" class="math-field" maxlength="180" placeholder="For example, 3x + 5 = 20" autocomplete="off" spellcheck="false" required>
+            <label for="steps">Your working</label>
+            <textarea id="steps" class="math-field" rows="5" maxlength="3000" placeholder="One equation per line" autocomplete="off" spellcheck="false"></textarea>
+            <div class="form-actions"><button type="submit" class="button primary" id="inspect-button">Check my steps</button></div>
+          </form>
+          <div id="coach-panel" hidden>
+            <section class="card work-card written-work">
+              <div class="card-heading"><h2>Your working</h2><button id="edit" class="text-button" type="button">Edit transcription</button></div>
+              <ol id="equations" class="equations"></ol>
+            </section>
+            <section class="card coach-card" aria-live="polite">
+              <div class="coach-label"><span aria-hidden="true">✳</span> STEPWISE TUTOR</div>
+              <h2 id="coach-title"></h2>
+              <p id="hint-text"></p>
+              <p id="coach-status" class="notice" role="status" hidden></p>
+              <form id="practice-form" hidden>
+                <label id="practice-question" for="practice-answer"></label>
+                <input id="practice-answer" class="math-field" autocomplete="off" maxlength="40" placeholder="Enter a number" required>
+                <div class="form-actions"><button type="submit" class="button primary" id="practice-check">Check practice answer</button><button id="skip-practice" type="button" class="text-button">Return to my equation</button></div>
+              </form>
+              <form id="step-form" hidden>
+                <label id="entry-label" for="entry"></label>
+                <input id="entry" class="math-field" autocomplete="off" spellcheck="false" maxlength="180" placeholder="Write one equation" required>
+                <div class="form-actions"><button id="step-check" type="submit" class="button primary">Check my line</button><button id="more-hint" type="button" class="text-button">I’m stuck</button></div>
+              </form>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="shell site-footer"><span>Stepwise · Maths tutor</span><span>Linear equations in one variable</span></footer>
+</body>
+</html>

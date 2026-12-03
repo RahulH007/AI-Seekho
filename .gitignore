@@ -1,0 +1,10 @@
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+.preview/
+/Seekho_AI_Intern_Assignment_Stage1*.pdf
+plan.md
+AGENTS.md
